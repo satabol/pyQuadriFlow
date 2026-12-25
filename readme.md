@@ -79,6 +79,25 @@ g++ ctypes_QuadriFlow.cpp -L/opt/github.com/quadriflow/build -l:libquadriflow.a 
 ![image](https://github.com/satabol/QuadriFlow/assets/14288520/405c5763-2f13-4c27-b592-9eeebf880c6f)
 
 
+## Build for macOS
+
+You need the Xcode command line tools, and `brew install cmake boost`. Put the three sources side by side:
+
+```
+git clone https://github.com/satabol/quadriflow.git
+git clone --branch 3.4.0 https://gitlab.com/libeigen/eigen.git
+git clone https://github.com/satabol/pyQuadriFlow.git
+```
+
+Build quadriflow, then the library. It is written into the package clib folder:
+
+```
+cmake -S quadriflow -B quadriflow/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DEIGEN_INCLUDE_DIR="$PWD/eigen" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+cmake --build quadriflow/build
+make -C pyQuadriFlow mac
+```
+
+
 ## Result
 
 
